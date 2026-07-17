@@ -16,15 +16,21 @@ Icons always belong to exactly one collection and are identified as `{collection
 
 ## Try it in WordPress Playground
 
-The 7.1 APIs come from the Gutenberg plugin, so the blueprint installs Gutenberg and activates this plugin. Run from the plugin folder with the CLI so the local files are mounted:
+**▶ [Try it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ryanwelcher/registering-custom-icons-7-1/trunk/blueprint.json)** — opens a live site with Gutenberg 23.6 RC and this plugin already active, on a demo page with a few Font Awesome icons placed. Insert an **Icon block**, click **Browse icons**, and the "Font Awesome" collection sits alongside the core icons.
 
-```bash
-npx @wp-playground/cli@latest server \
-  --mount=.:/wordpress/wp-content/plugins/wp71-fontawesome-icons \
-  --blueprint=./_playground/blueprint.json
-```
+The link points at [`blueprint.json`](./blueprint.json), which installs Gutenberg 23.6 RC (the 7.1 icon API isn't in stable Gutenberg yet) and this plugin from [`wp71-fontawesome-icons.zip`](./wp71-fontawesome-icons.zip).
 
-Then add an **Icon block** and open the picker — the "Font Awesome" collection is listed alongside the core icons.
+> The blueprint installs the plugin from the committed `wp71-fontawesome-icons.zip`, so **rebuild that zip whenever the plugin changes** (it must contain a top-level `wp71-fontawesome-icons/` folder):
+>
+> ```bash
+> rm -rf build && mkdir -p build/wp71-fontawesome-icons
+> cp wp71-fontawesome-icons.php build/wp71-fontawesome-icons/
+> cp -r icons build/wp71-fontawesome-icons/
+> ( cd build && zip -rq ../wp71-fontawesome-icons.zip wp71-fontawesome-icons -x '*.DS_Store' )
+> rm -rf build
+> ```
+>
+> The Playground link reads from raw GitHub, so the updated `blueprint.json` and zip must be pushed to `trunk` for it to reflect changes.
 
 ## Manual install
 

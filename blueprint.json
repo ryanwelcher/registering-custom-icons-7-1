@@ -1,0 +1,47 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "WP 7.1 Custom Icons — Font Awesome demo",
+		"description": "Registers a Font Awesome icon collection for the core Icon block using the WordPress 7.1 icon registration API.",
+		"author": "ryanwelcher"
+	},
+	"landingPage": "/wp-admin/post.php?post=9999&action=edit",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "WP 7.1 Custom Icons Demo"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/WordPress/gutenberg/releases/download/v23.6.0-rc.1/gutenberg.zip"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/ryanwelcher/registering-custom-icons-7-1/trunk/wp71-fontawesome-icons.zip"
+			}
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "wp71-fontawesome-icons/wp71-fontawesome-icons.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n\n// runPHP runs with no logged-in user, so kses would strip the block\n// delimiters and flatten the Icon blocks. Turn those filters off first.\nkses_remove_filters();\n\nwp_insert_post(\n\tarray(\n\t\t'import_id'    => 9999,\n\t\t'post_type'    => 'page',\n\t\t'post_status'  => 'publish',\n\t\t'post_title'   => 'Custom Icons Demo',\n\t\t'post_content' => <<<'HTML'\n<!-- wp:paragraph -->\n<p>These icons came from a custom collection registered in PHP. Insert an <strong>Icon</strong> block, click <strong>Browse icons</strong>, and look for the <strong>Font Awesome</strong> collection alongside the core icons.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:icon {\"icon\":\"font-awesome/heart\"} /-->\n\n<!-- wp:icon {\"icon\":\"font-awesome/github\"} /-->\n\n<!-- wp:icon {\"icon\":\"font-awesome/star\"} /-->\nHTML,\n\t)\n);\n"
+		}
+	]
+}
