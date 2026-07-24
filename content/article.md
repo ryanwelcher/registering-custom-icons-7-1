@@ -46,9 +46,9 @@ add_action(
 A few things worth calling out:
 
 - `wp_register_icon_collection( $slug, $args )` needs a `label`. The `description` is optional.
-- `wp_register_icon( $name, $args )` takes the fully namespaced name — `font-awesome/heart`, not just `heart`. The collection part has to match a registered collection.
+- `wp_register_icon( $name, $args )` takes the fully namespaced name — `font-awesome/heart`, not just `heart`. Name it after a collection you've registered so it lands in the right group in the picker.
 - The `label` on the icon is required. It's also what the picker searches on, so make it descriptive.
-- I registered on `init` at priority `20`. The core collection registers at priority `0`, so anything after that is safe.
+- I registered on `init` at priority `20`. The core collection registers at priority `0`, so registering after that keeps your collection and its icons in a sensible order.
 
 Activate the plugin, drop an Icon block on a page, open the picker, and there's your Font Awesome collection with a heart in it.
 
@@ -137,8 +137,8 @@ One nice detail: `wp_get_icon()` normalizes the output for you. It injects `widt
 
 A handful of things that'll trip you up.
 
-- **You need Gutenberg 23.6 or newer.** The registration API merged in Gutenberg 23.6. As I write this, the stable Gutenberg on WordPress.org is still 23.5.3, which does *not* have these functions. If your `wp_register_icon()` call does nothing, this is almost certainly why. Guard your code with `if ( function_exists( 'wp_register_icon' ) )` so it fails quietly on older setups.
-- **The collection has to exist first.** Register the collection before the icons that belong to it. If the collection isn't registered, the icon registration is rejected.
+- **You need Gutenberg 23.6 or newer, and it's not in core yet.** The registration API landed in Gutenberg 23.6 (the current stable version on WordPress.org, released 22 July 2026), and it is *not* in a stable WordPress release — not 7.0, nothing you can download from WordPress.org core today. Most sites don't run the Gutenberg plugin, so ship this unguarded and it does nothing for them at best, and fatals at worst. Guard your code with `if ( function_exists( 'wp_register_icon' ) )` so it fails quietly on older setups, and drop the guard once 7.1 ships.
+- **Register the collection first.** Register the collection before the icons that belong to it, so everything is in place when the picker builds its list. (The `init` priority ordering above handles this for you.)
 - **`label` is required, and it's your search field.** There's no separate `keywords` field on an icon in this build. The picker searches on the name and the label, so a vague label makes your icon hard to find.
 - **Namespacing is strict.** Icon names must be `collection-slug/icon-slug` — lowercase, one slash. `font-awesome/heart` works; `heart` or `Font Awesome/Heart` won't.
 - **SVGs get sanitized.** Registered SVG content is run through sanitization, so anything that isn't valid, safe SVG markup gets stripped or rejected. Keep your source SVGs clean.
@@ -146,15 +146,19 @@ A handful of things that'll trip you up.
 
 ## Try it in WordPress Playground
 
-Because this needs Gutenberg 23.6, the quickest way to poke at it is a Playground blueprint that installs the right version and activates your plugin. Point the CLI at your plugin folder:
+Because this needs the Gutenberg plugin, the quickest way to poke at it is a Playground blueprint that installs Gutenberg, activates this plugin, and drops you on a page with a few icons already placed. This repo ships one at [`blueprint.json`](../blueprint.json), so you can launch it in one click:
+
+**▶ [Try it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ryanwelcher/registering-custom-icons-7-1/trunk/blueprint.json)**
+
+Insert an **Icon** block, open the picker, and the "Font Awesome" collection is sitting there alongside the core WordPress icons.
+
+Prefer to run it locally against your own plugin folder? Point the Playground CLI at it with your own blueprint:
 
 ```bash
 npx @wp-playground/cli@latest server \
   --mount=.:/wordpress/wp-content/plugins/my-plugin \
-  --blueprint=./_playground/blueprint.json
+  --blueprint=./blueprint.json
 ```
-
-With a blueprint that installs Gutenberg 23.6 and activates the plugin, you're one click away from an Icon block with your collection sitting in the picker.
 
 ## What's coming next
 
