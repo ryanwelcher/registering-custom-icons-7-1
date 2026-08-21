@@ -1,16 +1,17 @@
 <?php
 /**
  * Plugin Name:       WP 7.1 Font Awesome Icons
- * Description:        Demo plugin: registers a custom icon collection and icons for the WordPress 7.1 Icon block using the new icon registration API.
- * Version:           0.1.0
- * Requires at least: 6.7
+ * Description:       Demo plugin: registers a custom icon collection and icons for the Icon block using the WordPress 7.1 icon registration API.
+ * Version:           1.0.0
+ * Requires at least: 7.1
+ * Tested up to:      7.1
  * Requires PHP:      7.4
  * Author:            Ryan Welcher
  * License:           GPL-2.0-or-later
  * Text Domain:       wp71-fa-icons
  *
- * NOTE (beta): The APIs used here shipped in the Gutenberg plugin (23.6+) and are
- * targeted for WordPress 7.1. Function/class names may still change before GA.
+ * The icon registration API (wp_register_icon_collection(), wp_register_icon(),
+ * wp_get_icon()) shipped in WordPress 7.1 core, so no Gutenberg plugin is needed.
  * The bundled Font Awesome Free icons are licensed CC BY 4.0 — see README.md.
  */
 
@@ -25,7 +26,8 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'init',
 	static function () {
-		// Bail gracefully on sites that don't have the 7.1 icon API yet.
+		// `Requires at least: 7.1` blocks activation on older sites, but guard anyway
+		// in case the file is copied in by hand.
 		if ( ! function_exists( 'wp_register_icon_collection' ) || ! function_exists( 'wp_register_icon' ) ) {
 			return;
 		}

@@ -2,13 +2,13 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "WP 7.1 Custom Icons — Font Awesome demo",
-		"description": "Registers a Font Awesome icon collection for the core Icon block using the WordPress 7.1 icon registration API.",
+		"description": "Registers a Font Awesome icon collection for the core Icon block using the icon registration API that shipped in WordPress 7.1. Runs on stock WordPress 7.1 — no Gutenberg plugin required.",
 		"author": "ryanwelcher"
 	},
 	"landingPage": "/wp-admin/post.php?post=9999&action=edit",
 	"preferredVersions": {
 		"php": "8.3",
-		"wp": "latest"
+		"wp": "7.1"
 	},
 	"features": {
 		"networking": true
@@ -19,13 +19,6 @@
 			"step": "setSiteOptions",
 			"options": {
 				"blogname": "WP 7.1 Custom Icons Demo"
-			}
-		},
-		{
-			"step": "installPlugin",
-			"pluginData": {
-				"resource": "wordpress.org/plugins",
-				"slug": "gutenberg"
 			}
 		},
 		{

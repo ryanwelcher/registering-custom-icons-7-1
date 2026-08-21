@@ -4,7 +4,7 @@ WordPress 7.0 gave us the Icon block. It ships with the full library of core Wor
 
 WordPress 7.1 fixes that. There's now a proper registration API: you create a *collection*, register icons into it, and they show up in the Icon block picker right alongside the core set. Let's wire one up.
 
-A heads-up before we start: this is landing in 7.1, and at the time of writing it lives in the Gutenberg plugin (23.6+), not a stable WordPress release yet. The function names are stable enough to build on, but treat them as beta — I'll flag the gotchas at the end.
+Everything below is core WordPress as of 7.1 — no Gutenberg plugin required. I'll flag the gotchas at the end.
 
 ## The mental model: collections and icons
 
@@ -137,16 +137,16 @@ One nice detail: `wp_get_icon()` normalizes the output for you. It injects `widt
 
 A handful of things that'll trip you up.
 
-- **You need Gutenberg 23.6 or newer.** The registration API merged in Gutenberg 23.6. As I write this, the stable Gutenberg on WordPress.org is still 23.5.3, which does *not* have these functions. If your `wp_register_icon()` call does nothing, this is almost certainly why. Guard your code with `if ( function_exists( 'wp_register_icon' ) )` so it fails quietly on older setups.
+- **You need WordPress 7.1 or newer.** The functions don't exist before that. Set `Requires at least: 7.1` in your plugin header so WordPress refuses to activate on older sites, and consider a `function_exists( 'wp_register_icon' )` guard as well so a hand-copied file fails quietly instead of fatally.
 - **The collection has to exist first.** Register the collection before the icons that belong to it. If the collection isn't registered, the icon registration is rejected.
-- **`label` is required, and it's your search field.** There's no separate `keywords` field on an icon in this build. The picker searches on the name and the label, so a vague label makes your icon hard to find.
+- **`label` is required, and it's your search field.** There's no separate `keywords` field on an icon. The picker searches on the name and the label, so a vague label makes your icon hard to find.
 - **Namespacing is strict.** Icon names must be `collection-slug/icon-slug` — lowercase, one slash. `font-awesome/heart` works; `heart` or `Font Awesome/Heart` won't.
 - **SVGs get sanitized.** Registered SVG content is run through sanitization, so anything that isn't valid, safe SVG markup gets stripped or rejected. Keep your source SVGs clean.
-- **Names may still shift.** This is beta. I don't expect big changes, but pin your testing to a specific Gutenberg version and re-check against the final 7.1 dev note before you ship.
+- **Stay out of the `core` collection.** It's documented as reserved for WordPress's own icons. Nothing stops you from registering into it today, but don't — use your own collection slug so your icons are clearly yours and can't collide with a future core icon.
 
 ## Try it in WordPress Playground
 
-Because this needs Gutenberg 23.6, the quickest way to poke at it is a Playground blueprint that installs the right version and activates your plugin. Point the CLI at your plugin folder:
+The quickest way to poke at it is a Playground blueprint that pins WordPress 7.1 and activates your plugin. Point the CLI at your plugin folder:
 
 ```bash
 npx @wp-playground/cli@latest server \
@@ -154,7 +154,7 @@ npx @wp-playground/cli@latest server \
   --blueprint=./_playground/blueprint.json
 ```
 
-With a blueprint that installs Gutenberg 23.6 and activates the plugin, you're one click away from an Icon block with your collection sitting in the picker.
+With a blueprint that sets `"preferredVersions": { "wp": "7.1" }` and activates the plugin, you're one click away from an Icon block with your collection sitting in the picker.
 
 ## What's coming next
 

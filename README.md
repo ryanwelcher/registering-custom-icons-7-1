@@ -1,10 +1,8 @@
 # WP 7.1 Font Awesome Icons (demo)
 
-A minimal demo plugin for the **custom icon registration API** targeted for **WordPress 7.1**. It registers a `font-awesome` icon *collection* and a handful of Font Awesome Free icons, which then appear in the core **Icon block** (`core/icon`) picker.
+A minimal demo plugin for the **custom icon registration API** that shipped in **WordPress 7.1**. It registers a `font-awesome` icon *collection* and a handful of Font Awesome Free icons, which then appear in the core **Icon block** (`core/icon`) picker.
 
-> ⚠️ **Beta.** These APIs landed in **Gutenberg 23.6** (released 22 July 2026, now the stable version on wordpress.org) and are targeted for WordPress 7.1. Function and class names may still change before GA. Don't use this in production yet.
->
-> Requires **Gutenberg 23.6 or newer** — which itself requires WordPress 6.9+.
+> Requires **WordPress 7.1 or newer**. The API lives in core, so the Gutenberg plugin is *not* required. The plugin header sets `Requires at least: 7.1`, so WordPress will refuse to activate it on older sites rather than silently doing nothing.
 
 ## What it demonstrates
 
@@ -18,9 +16,9 @@ Slugs must start and end with a lowercase letter or digit, and may contain lower
 
 ## Try it in WordPress Playground
 
-**▶ [Try it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ryanwelcher/registering-custom-icons-7-1/trunk/blueprint.json)** — opens a live site with the Gutenberg plugin and this plugin already active, on a demo page with a few Font Awesome icons placed. Insert an **Icon block**, open the icon picker, and the "Font Awesome" collection is there in the **Collections** list alongside the WordPress core icons.
+**▶ [Try it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ryanwelcher/registering-custom-icons-7-1/trunk/blueprint.json)** — opens a live WordPress 7.1 site with this plugin already active, on a demo page with a few Font Awesome icons placed. Insert an **Icon block**, open the icon picker, and the "Font Awesome" collection is there in the **Collections** list alongside the WordPress core icons.
 
-The link points at [`blueprint.json`](./blueprint.json), which installs the current Gutenberg plugin from wordpress.org and this plugin from [`wp71-fontawesome-icons.zip`](./wp71-fontawesome-icons.zip).
+The link points at [`blueprint.json`](./blueprint.json), which pins WordPress 7.1 and installs this plugin from [`wp71-fontawesome-icons.zip`](./wp71-fontawesome-icons.zip).
 
 > The blueprint installs the plugin from the committed `wp71-fontawesome-icons.zip`, so **rebuild that zip whenever the plugin changes** (it must contain a top-level `wp71-fontawesome-icons/` folder):
 >
@@ -36,7 +34,7 @@ The link points at [`blueprint.json`](./blueprint.json), which installs the curr
 
 ## Manual install
 
-1. Install and activate the **Gutenberg plugin** (23.6 or newer).
+1. Make sure the site is running **WordPress 7.1 or newer**.
 2. Copy this folder to `wp-content/plugins/` and activate it.
 3. Insert an **Icon block** and pick a Font Awesome icon, or use the shortcode:
    `[fa_icon name="font-awesome/heart" label="I heart WordPress"]`
@@ -49,7 +47,7 @@ Sample block markup:
 
 ## Adding your own icons
 
-Drop an `.svg` into `/icons`, then add a `slug => label` entry to the `$icons` array in `wp71-fontawesome-icons.php`. The `label` is what the picker search matches on (there is no separate per-icon `keywords` field in the current build).
+Drop an `.svg` into `/icons`, then add a `slug => label` entry to the `$icons` array in `wp71-fontawesome-icons.php`. The `label` is what the picker search matches on (there is no separate per-icon `keywords` field).
 
 ## Licensing
 
